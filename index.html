@@ -112,8 +112,9 @@
     letter-spacing: 0.18em;
     color: var(--grey-text);
     text-transform: uppercase;
-    margin-top: 2px;
   }
+  .nav-logo-text span { transition: color 0.4s ease; }
+  nav.hero-nav .nav-logo-text span { color: var(--white); }
 
   .nav-links {
     display: flex; align-items: center; gap: 40px;
@@ -165,7 +166,7 @@
       linear-gradient(160deg, rgba(14,82,60,0.85) 0%, rgba(9,61,44,0.7) 40%, rgba(0,0,0,0.3) 100%),
       url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1800&q=80') center/cover no-repeat;
     transform: scale(1.05);
-    transition: transform 8s ease;
+    will-change: transform;
   }
   #home.loaded .hero-bg { transform: scale(1); }
 
@@ -1644,12 +1645,38 @@
     });
   });
 
-  // ─── NAV SCROLL ───
+  // ─── SCROLL HANDLER (NAV + PARALLAX) ───
   const nav = document.getElementById('mainNav');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 60) nav.classList.add('scrolled');
+  const heroBgEl = document.getElementById('heroBg');
+  const showcaseBgEl = document.getElementById('showcaseBg');
+  const homeSection = document.querySelector('#home');
+
+  function handleScroll() {
+    const scrollY = window.scrollY;
+
+    // Navbar Background
+    if (scrollY > 60) nav.classList.add('scrolled');
     else nav.classList.remove('scrolled');
-  });
+
+    // Navbar Logo Color (Hero Section)
+    if (homeSection) {
+      const heroHeight = homeSection.offsetHeight;
+      if (scrollY < heroHeight - 80) nav.classList.add('hero-nav');
+      else nav.classList.remove('hero-nav');
+    }
+
+    // Parallax Effects
+    requestAnimationFrame(() => {
+      if (heroBgEl) heroBgEl.style.transform = `scale(1) translateY(${scrollY * 0.3}px)`;
+      if (showcaseBgEl) {
+        const rect = showcaseBgEl.parentElement.getBoundingClientRect();
+        showcaseBgEl.style.transform = `translateY(${-rect.top * 0.2}px)`;
+      }
+    });
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
 
   // ─── HERO ANIMATIONS ───
   function initHeroAnimations() {
@@ -1697,17 +1724,6 @@
     });
   });
 
-  // ─── PARALLAX ───
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    const heroBg = document.getElementById('heroBg');
-    const showcaseBg = document.getElementById('showcaseBg');
-    if (heroBg) heroBg.style.transform = `scale(1) translateY(${scrollY * 0.3}px)`;
-    if (showcaseBg) {
-      const rect = showcaseBg.parentElement.getBoundingClientRect();
-      showcaseBg.style.transform = `translateY(${-rect.top * 0.2}px)`;
-    }
-  });
 
   // ─── MOBILE MENU ───
   const mobileMenu = document.getElementById('mobileMenu');
