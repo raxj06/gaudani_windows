@@ -77,38 +77,43 @@
   /* ─── NAV ─── */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-    padding: 24px 48px;
+    padding: 32px 48px;
     display: flex; align-items: center; justify-content: space-between;
-    transition: var(--transition);
+    transition: all 5s cubic-bezier(0.22, 1, 0.36, 1);
   }
   nav.scrolled {
     background: rgba(248,246,242,0.92);
     backdrop-filter: blur(20px);
-    padding: 16px 48px;
+    padding: 12px 48px;
     border-bottom: 1px solid rgba(14,82,60,0.08);
     box-shadow: 0 4px 24px rgba(14,82,60,0.04);
+    transition: all 5s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  nav.scrolled .nav-logo-mark { height: 32px; }
+  nav.scrolled .nav-logo-text span:first-child { font-size: 20px; }
 
   .nav-logo {
     display: flex; align-items: center; gap: 12px;
     text-decoration: none;
   }
   .nav-logo-mark {
-    height: 32px;
+    height: 48px;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
+    transition: height 5s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .nav-logo-mark svg { width: 26px; height: 20px; }
   .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
   .nav-logo-text span:first-child {
     font-family: var(--serif);
-    font-size: 18px; font-weight: 600;
+    font-size: 28px; font-weight: 600;
     color: var(--green);
     letter-spacing: -0.01em;
+    transition: font-size 5s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .nav-logo-text span:last-child {
     font-family: var(--sans);
-    font-size: 9px; font-weight: 400;
+    font-size: 11px; font-weight: 400;
     letter-spacing: 0.18em;
     color: var(--grey-text);
     text-transform: uppercase;
@@ -1661,8 +1666,13 @@
     // Navbar Logo Color (Hero Section)
     if (homeSection) {
       const heroHeight = homeSection.offsetHeight;
-      if (scrollY < heroHeight - 80) nav.classList.add('hero-nav');
-      else nav.classList.remove('hero-nav');
+      if (scrollY < heroHeight - 80) {
+        nav.classList.add('hero-nav');
+        if (scrollY < 10) initHeroAnimations(true); // Re-trigger hero animations when at the very top
+      } else {
+        nav.classList.remove('hero-nav');
+        resetHeroAnimations(); // Prepare for re-animation
+      }
     }
 
     // Parallax Effects
@@ -1679,30 +1689,48 @@
   handleScroll();
 
   // ─── HERO ANIMATIONS ───
-  function initHeroAnimations() {
+  function initHeroAnimations(isReset = false) {
     const tag = document.querySelector('.hero-tag');
     const h1 = document.querySelector('.hero-h1');
     const sub = document.querySelector('.hero-sub');
     const actions = document.querySelector('.hero-actions');
     const stats = document.querySelector('.hero-stats');
 
-    function anim(el, delay) {
+    const duration = 5; // 5 seconds as requested
+
+    function anim(el, delay, offset) {
       if (!el) return;
-      el.style.transition = `opacity 1s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform 1s cubic-bezier(0.22,1,0.36,1) ${delay}s`;
+      if (isReset && el.style.opacity === '1' && el.dataset.animating !== 'true') return; 
+      
+      el.dataset.animating = 'true';
+      el.style.transition = `opacity ${duration}s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform ${duration}s cubic-bezier(0.22,1,0.36,1) ${delay}s`;
       el.style.opacity = '1';
       el.style.transform = 'translateY(0)';
+      setTimeout(() => el.dataset.animating = 'false', (duration + delay) * 1000);
     }
 
-    anim(tag, 0.1);
-    anim(h1, 0.3);
-    anim(sub, 0.55);
-    anim(actions, 0.75);
+    anim(tag, 0.1, 20);
+    anim(h1, 0.3, 40);
+    anim(sub, 0.55, 20);
+    anim(actions, 0.75, 20);
     setTimeout(() => {
       if (stats) {
-        stats.style.transition = 'opacity 1s ease 0s';
+        stats.style.transition = `opacity ${duration}s ease 0s`;
         stats.style.opacity = '1';
       }
     }, 900);
+  }
+
+  function resetHeroAnimations() {
+    const elements = ['.hero-tag', '.hero-h1', '.hero-sub', '.hero-actions', '.hero-stats'];
+    elements.forEach(sel => {
+      const el = document.querySelector(sel);
+      if (el && el.style.opacity === '1') {
+        el.style.transition = 'none';
+        el.style.opacity = '0';
+        el.style.transform = sel === '.hero-h1' ? 'translateY(40px)' : (sel === '.hero-stats' ? 'none' : 'translateY(20px)');
+      }
+    });
   }
 
   // ─── SCROLL REVEAL ───
@@ -1752,10 +1780,23 @@
   // ─── SMOOTH ANCHOR SCROLL ───
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
+      const href = a.getAttribute('href');
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
+        const targetPos = target.offsetTop;
+        const duration = 5; // 5 seconds as requested
+
+        const scrollObj = { y: window.scrollY };
+        gsap.to(scrollObj, {
+          y: targetPos,
+          duration: duration,
+          ease: "power4.inOut",
+          onUpdate: () => window.scrollTo(0, scrollObj.y),
+          onComplete: () => {
+            if (href === '#home') initHeroAnimations(true);
+          }
+        });
       }
     });
   });
