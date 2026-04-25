@@ -1,1805 +1,2321 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaudani Windows — Precision. Craft. Elegance.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<style>
-  :root {
-    --green: #0E523C;
-    --green-light: #1a6b4f;
-    --green-dark: #093d2c;
-    --white: #FFFFFF;
-    --off-white: #F8F6F2;
-    --grey-light: #F0EDE8;
-    --grey-mid: #C8C4BC;
-    --grey-text: #7A7570;
-    --black: #111110;
-    --gold: #C9A96E;
-    --gold-light: #E8D5B0;
-    --serif: 'Cormorant Garamond', Georgia, serif;
-    --sans: 'DM Sans', sans-serif;
-    --mono: 'DM Mono', monospace;
-    --radius: 4px;
-    --radius-lg: 12px;
-    --radius-xl: 24px;
-    --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    --shadow: 0 8px 40px rgba(14,82,60,0.08);
-    --shadow-lg: 0 24px 80px rgba(14,82,60,0.12);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; font-size: 16px; }
-
-  body {
-    font-family: var(--sans);
-    background: var(--off-white);
-    color: var(--black);
-    overflow-x: hidden;
-    cursor: none;
-  }
-
-  /* Custom Cursor */
-  .cursor {
-    position: fixed;
-    width: 8px; height: 8px;
-    background: var(--green);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: width 0.3s, height 0.3s, background 0.3s;
-  }
-  .cursor-follower {
-    position: fixed;
-    width: 36px; height: 36px;
-    border: 1px solid var(--green);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: all 0.15s ease;
-    opacity: 0.5;
-  }
-  body:hover .cursor { opacity: 1; }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 3px; }
-  ::-webkit-scrollbar-track { background: var(--grey-light); }
-  ::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
-
-  /* ─── NAV ─── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-    padding: 32px 48px;
-    display: flex; align-items: center; justify-content: space-between;
-    transition: all 5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  nav.scrolled {
-    background: rgba(248,246,242,0.92);
-    backdrop-filter: blur(20px);
-    padding: 12px 48px;
-    border-bottom: 1px solid rgba(14,82,60,0.08);
-    box-shadow: 0 4px 24px rgba(14,82,60,0.04);
-    transition: all 5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  nav.scrolled .nav-logo-mark { height: 32px; }
-  nav.scrolled .nav-logo-text span:first-child { font-size: 20px; }
-
-  .nav-logo {
-    display: flex; align-items: center; gap: 12px;
-    text-decoration: none;
-  }
-  .nav-logo-mark {
-    height: 48px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    transition: height 5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .nav-logo-mark svg { width: 26px; height: 20px; }
-  .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
-  .nav-logo-text span:first-child {
-    font-family: var(--serif);
-    font-size: 28px; font-weight: 600;
-    color: var(--green);
-    letter-spacing: -0.01em;
-    transition: font-size 5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .nav-logo-text span:last-child {
-    font-family: var(--sans);
-    font-size: 11px; font-weight: 400;
-    letter-spacing: 0.18em;
-    color: var(--grey-text);
-    text-transform: uppercase;
-  }
-  .nav-logo-text span { transition: color 0.4s ease; }
-  nav.hero-nav .nav-logo-text span { color: var(--white); }
-
-  .nav-links {
-    display: flex; align-items: center; gap: 40px;
-    list-style: none;
-  }
-  .nav-links a {
-    text-decoration: none;
-    font-family: var(--sans);
-    font-size: 13px; font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--black);
-    opacity: 0.7;
-    transition: opacity 0.3s;
-    position: relative;
-  }
-  .nav-links a::after {
-    content: '';
-    position: absolute; bottom: -4px; left: 0;
-    width: 0; height: 1px;
-    background: var(--green);
-    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .nav-links a:hover { opacity: 1; }
-  .nav-links a:hover::after { width: 100%; }
-
-  .nav-cta {
-    background: var(--green);
-    color: var(--white) !important;
-    opacity: 1 !important;
-    padding: 10px 24px;
-    border-radius: 100px;
-    transition: var(--transition) !important;
-  }
-  .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
-  .nav-cta::after { display: none !important; }
-
-  /* ─── HERO ─── */
-  #home {
-    position: relative;
-    height: 100vh; min-height: 700px;
-    display: flex; align-items: flex-end;
-    overflow: hidden;
-  }
-
-  .hero-bg {
-    position: absolute; inset: 0;
-    background:
-      linear-gradient(160deg, rgba(14,82,60,0.85) 0%, rgba(9,61,44,0.7) 40%, rgba(0,0,0,0.3) 100%),
-      url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1800&q=80') center/cover no-repeat;
-    transform: scale(1.05);
-    will-change: transform;
-  }
-  #home.loaded .hero-bg { transform: scale(1); }
-
-  .hero-noise {
-    position: absolute; inset: 0;
-    opacity: 0.03;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-    pointer-events: none;
-  }
-
-  .hero-content {
-    position: relative; z-index: 2;
-    padding: 0 48px 80px;
-    max-width: 900px;
-  }
-
-  .hero-tag {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 32px;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  .hero-tag-line {
-    width: 32px; height: 1px;
-    background: var(--gold);
-  }
-
-  .hero-h1 {
-    font-family: var(--serif);
-    font-size: clamp(52px, 7vw, 96px);
-    font-weight: 300;
-    line-height: 1.0;
-    color: var(--white);
-    letter-spacing: -0.02em;
-    margin-bottom: 32px;
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  .hero-h1 em { font-style: italic; color: var(--gold-light); }
-
-  .hero-sub {
-    font-family: var(--sans);
-    font-size: 16px; font-weight: 300;
-    line-height: 1.7;
-    color: rgba(255,255,255,0.7);
-    max-width: 480px;
-    margin-bottom: 48px;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  .hero-actions {
-    display: flex; align-items: center; gap: 24px;
-    opacity: 0; transform: translateY(20px);
-  }
-
-  .btn-primary {
-    background: var(--white);
-    color: var(--green);
-    font-family: var(--sans);
-    font-size: 13px; font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 16px 36px;
-    border-radius: 100px;
-    border: none; cursor: none;
-    text-decoration: none;
-    transition: var(--transition);
-    display: inline-block;
-  }
-  .btn-primary:hover {
-    background: var(--gold-light);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
-  }
-
-  .btn-ghost {
-    font-family: var(--sans);
-    font-size: 13px; font-weight: 400;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.8);
-    text-decoration: none;
-    display: inline-flex; align-items: center; gap: 8px;
-    transition: color 0.3s;
-  }
-  .btn-ghost:hover { color: var(--white); }
-  .btn-ghost svg { width: 16px; height: 16px; transition: transform 0.3s; }
-  .btn-ghost:hover svg { transform: translateX(4px); }
-
-  .hero-stats {
-    position: absolute; right: 48px; bottom: 80px;
-    display: flex; flex-direction: column; gap: 24px;
-    z-index: 2;
-    opacity: 0;
-  }
-  .hero-stat {
-    text-align: right;
-  }
-  .hero-stat-num {
-    font-family: var(--serif);
-    font-size: 36px; font-weight: 300;
-    color: var(--white);
-    line-height: 1;
-  }
-  .hero-stat-label {
-    font-family: var(--sans);
-    font-size: 11px; letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-    margin-top: 4px;
-  }
-
-  .hero-scroll {
-    position: absolute; bottom: 32px; left: 50%;
-    transform: translateX(-50%);
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
-    z-index: 2;
-  }
-  .hero-scroll span {
-    font-family: var(--mono);
-    font-size: 10px; letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
-  }
-  .scroll-line {
-    width: 1px; height: 48px;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
-    animation: scrollPulse 2s ease-in-out infinite;
-  }
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 0.4; transform: scaleY(1); }
-    50% { opacity: 0.9; transform: scaleY(0.7); }
-  }
-
-  /* ─── BRAND STATEMENT ─── */
-  #brand-statement {
-    background: var(--green);
-    padding: 120px 48px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .brand-grid {
-    max-width: 1200px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 80px; align-items: center;
-  }
-
-  .brand-heading {
-    font-family: var(--serif);
-    font-size: clamp(40px, 5vw, 68px);
-    font-weight: 300;
-    line-height: 1.1;
-    color: var(--white);
-    letter-spacing: -0.02em;
-  }
-  .brand-heading em { font-style: italic; color: var(--gold-light); }
-
-  .brand-right {
-    display: flex; flex-direction: column; gap: 40px;
-  }
-
-  .brand-copy {
-    font-family: var(--sans);
-    font-size: 16px; font-weight: 300;
-    line-height: 1.8;
-    color: rgba(255,255,255,0.7);
-  }
-
-  .brand-highlights {
-    display: flex; flex-direction: column; gap: 20px;
-  }
-  .brand-highlight {
-    display: flex; align-items: flex-start; gap: 16px;
-    padding: 20px;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: var(--radius-lg);
-    background: rgba(255,255,255,0.04);
-    transition: var(--transition);
-  }
-  .brand-highlight:hover {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(201,169,110,0.3);
-    transform: translateX(4px);
-  }
-  .highlight-icon {
-    width: 36px; height: 36px;
-    background: rgba(201,169,110,0.15);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    color: var(--gold-light);
-    font-size: 16px;
-  }
-  .highlight-text h4 {
-    font-family: var(--sans);
-    font-size: 14px; font-weight: 500;
-    color: var(--white);
-    margin-bottom: 4px;
-  }
-  .highlight-text p {
-    font-size: 13px; font-weight: 300;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.5;
-  }
-
-  .brand-deco {
-    position: absolute;
-    right: -80px; top: 50%;
-    transform: translateY(-50%);
-    width: 400px; height: 400px;
-    border: 1px solid rgba(255,255,255,0.04);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-  .brand-deco::before {
-    content: '';
-    position: absolute; inset: 40px;
-    border: 1px solid rgba(255,255,255,0.03);
-    border-radius: 50%;
-  }
-
-  /* ─── PORTFOLIO ─── */
-  #portfolio {
-    padding: 120px 48px;
-    background: var(--off-white);
-  }
-
-  .section-header {
-    max-width: 1200px; margin: 0 auto 64px;
-    display: flex; align-items: flex-end; justify-content: space-between;
-  }
-
-  .section-tag {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 16px;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .section-tag::before {
-    content: '';
-    width: 32px; height: 1px;
-    background: var(--green);
-  }
-
-  .section-title {
-    font-family: var(--serif);
-    font-size: clamp(36px, 4vw, 56px);
-    font-weight: 300;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--black);
-  }
-  .section-title em { font-style: italic; color: var(--green); }
-
-  .filter-pills {
-    display: flex; gap: 8px; flex-wrap: wrap;
-    align-items: center;
-  }
-  .filter-pill {
-    padding: 8px 20px;
-    border-radius: 100px;
-    font-family: var(--sans);
-    font-size: 12px; font-weight: 400;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    border: 1px solid var(--grey-mid);
-    background: transparent;
-    color: var(--grey-text);
-    cursor: none;
-    transition: var(--transition);
-  }
-  .filter-pill:hover, .filter-pill.active {
-    background: var(--green);
-    border-color: var(--green);
-    color: var(--white);
-  }
-
-  .portfolio-grid {
-    max-width: 1200px; margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: auto;
-    gap: 16px;
-  }
-
-  .portfolio-item {
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    position: relative;
-    cursor: none;
-    background: var(--grey-light);
-  }
-  .portfolio-item:nth-child(1) { grid-column: span 7; height: 500px; }
-  .portfolio-item:nth-child(2) { grid-column: span 5; height: 500px; }
-  .portfolio-item:nth-child(3) { grid-column: span 4; height: 380px; }
-  .portfolio-item:nth-child(4) { grid-column: span 4; height: 380px; }
-  .portfolio-item:nth-child(5) { grid-column: span 4; height: 380px; }
-
-  .portfolio-img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .portfolio-item:hover .portfolio-img { transform: scale(1.06); }
-
-  .portfolio-overlay {
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(14,82,60,0.85) 0%, transparent 50%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 32px;
-  }
-  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
-
-  .portfolio-overlay h3 {
-    font-family: var(--serif);
-    font-size: 24px; font-weight: 400;
-    color: var(--white);
-    transform: translateY(12px);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .portfolio-overlay p {
-    font-size: 13px; font-weight: 300;
-    color: rgba(255,255,255,0.7);
-    margin-top: 6px;
-    transform: translateY(12px);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
-  }
-  .portfolio-item:hover .portfolio-overlay h3,
-  .portfolio-item:hover .portfolio-overlay p { transform: translateY(0); }
-
-  .portfolio-tag {
-    position: absolute; top: 20px; left: 20px;
-    font-family: var(--mono);
-    font-size: 10px; letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background: rgba(255,255,255,0.9);
-    color: var(--green);
-    padding: 5px 12px;
-    border-radius: 100px;
-    backdrop-filter: blur(10px);
-  }
-
-  /* ─── VIDEO SECTION ─── */
-  #showcase {
-    height: 70vh; min-height: 500px;
-    position: relative;
-    overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  .showcase-bg {
-    position: absolute; inset: 0;
-    background:
-      linear-gradient(to bottom, rgba(14,82,60,0.6), rgba(9,61,44,0.8)),
-      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80') center/cover no-repeat;
-    transform: translateY(0);
-  }
-
-  .showcase-content {
-    position: relative; z-index: 2;
-    text-align: center; padding: 0 48px;
-  }
-
-  .showcase-label {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 24px;
-  }
-
-  .showcase-quote {
-    font-family: var(--serif);
-    font-size: clamp(36px, 5vw, 72px);
-    font-weight: 300;
-    line-height: 1.1;
-    color: var(--white);
-    letter-spacing: -0.02em;
-    max-width: 800px;
-    margin: 0 auto 40px;
-  }
-  .showcase-quote em { font-style: italic; color: var(--gold-light); }
-
-  .showcase-divider {
-    width: 60px; height: 1px;
-    background: var(--gold);
-    margin: 0 auto;
-    opacity: 0.6;
-  }
-
-  /* ─── PROCESS ─── */
-  #process {
-    padding: 120px 48px;
-    background: var(--white);
-    position: relative;
-  }
-
-  .process-inner {
-    max-width: 1200px; margin: 0 auto;
-  }
-
-  .process-steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin-top: 64px;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    border: 1px solid var(--grey-light);
-  }
-
-  .process-step {
-    padding: 48px 40px;
-    background: var(--white);
-    position: relative;
-    transition: var(--transition);
-    border-right: 1px solid var(--grey-light);
-    border-bottom: 1px solid var(--grey-light);
-  }
-  .process-step:last-child { border-right: none; }
-  .process-step:hover {
-    background: var(--green);
-    z-index: 1;
-  }
-
-  .step-number {
-    font-family: var(--serif);
-    font-size: 64px; font-weight: 300;
-    color: var(--grey-light);
-    line-height: 1;
-    margin-bottom: 24px;
-    transition: color 0.5s;
-  }
-  .process-step:hover .step-number { color: rgba(255,255,255,0.2); }
-
-  .step-icon {
-    width: 48px; height: 48px;
-    border-radius: 12px;
-    background: var(--grey-light);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 20px;
-    font-size: 20px;
-    transition: background 0.5s;
-  }
-  .process-step:hover .step-icon { background: rgba(255,255,255,0.15); }
-
-  .step-title {
-    font-family: var(--serif);
-    font-size: 22px; font-weight: 500;
-    color: var(--black);
-    margin-bottom: 12px;
-    transition: color 0.5s;
-  }
-  .process-step:hover .step-title { color: var(--white); }
-
-  .step-desc {
-    font-size: 14px; font-weight: 300;
-    line-height: 1.7;
-    color: var(--grey-text);
-    transition: color 0.5s;
-  }
-  .process-step:hover .step-desc { color: rgba(255,255,255,0.7); }
-
-  /* ─── MATERIALS / USP BAND ─── */
-  #materials {
-    background: var(--off-white);
-    padding: 80px 48px;
-    border-top: 1px solid var(--grey-light);
-    border-bottom: 1px solid var(--grey-light);
-  }
-
-  .materials-inner {
-    max-width: 1200px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 48px; flex-wrap: wrap;
-  }
-
-  .usp-stat {
-    text-align: center;
-    flex: 1; min-width: 160px;
-  }
-  .usp-stat-num {
-    font-family: var(--serif);
-    font-size: 48px; font-weight: 300;
-    color: var(--green);
-    line-height: 1;
-  }
-  .usp-stat-unit {
-    font-size: 20px;
-    vertical-align: super;
-  }
-  .usp-stat-label {
-    font-family: var(--sans);
-    font-size: 12px; font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--grey-text);
-    margin-top: 8px;
-  }
-
-  .usp-divider {
-    width: 1px; height: 64px;
-    background: var(--grey-mid);
-    flex-shrink: 0;
-  }
-
-  /* ─── INQUIRY ─── */
-  #inquiry {
-    padding: 120px 48px;
-    background: var(--green);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .inquiry-inner {
-    max-width: 1200px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 80px; align-items: start;
-  }
-
-  .inquiry-left .section-tag { color: var(--gold-light); }
-  .inquiry-left .section-tag::before { background: var(--gold); }
-
-  .inquiry-title {
-    font-family: var(--serif);
-    font-size: clamp(36px, 4vw, 56px);
-    font-weight: 300;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--white);
-    margin-bottom: 24px;
-  }
-  .inquiry-title em { font-style: italic; color: var(--gold-light); }
-
-  .inquiry-copy {
-    font-size: 15px; font-weight: 300;
-    line-height: 1.8;
-    color: rgba(255,255,255,0.6);
-    margin-bottom: 48px;
-  }
-
-  .inquiry-contact-links {
-    display: flex; flex-direction: column; gap: 16px;
-  }
-  .contact-link {
-    display: flex; align-items: center; gap: 12px;
-    text-decoration: none;
-    color: rgba(255,255,255,0.7);
-    font-size: 14px; font-weight: 300;
-    transition: color 0.3s;
-  }
-  .contact-link:hover { color: var(--white); }
-  .contact-link-icon {
-    width: 36px; height: 36px;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.1);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px;
-  }
-
-  .inquiry-form {
-    display: flex; flex-direction: column; gap: 20px;
-  }
-
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-  .form-group {
-    display: flex; flex-direction: column; gap: 8px;
-  }
-
-  .form-label {
-    font-family: var(--sans);
-    font-size: 11px; font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-  }
-
-  .form-input, .form-select, .form-textarea {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: var(--radius-lg);
-    padding: 14px 18px;
-    font-family: var(--sans);
-    font-size: 14px; font-weight: 300;
-    color: var(--white);
-    outline: none;
-    transition: border-color 0.3s, background 0.3s;
-    width: 100%;
-    cursor: none;
-  }
-  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
-  .form-input:focus, .form-select:focus, .form-textarea:focus {
-    border-color: var(--gold);
-    background: rgba(255,255,255,0.1);
-  }
-
-  .form-select { color: rgba(255,255,255,0.7); appearance: none; }
-  .form-select option { background: var(--green-dark); color: var(--white); }
-
-  .form-textarea { resize: none; height: 120px; }
-
-  .btn-submit {
-    background: var(--white);
-    color: var(--green);
-    font-family: var(--sans);
-    font-size: 13px; font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 18px 40px;
-    border-radius: 100px;
-    border: none; cursor: none;
-    transition: var(--transition);
-    align-self: flex-start;
-  }
-  .btn-submit:hover {
-    background: var(--gold-light);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
-  }
-
-  .inquiry-deco {
-    position: absolute;
-    left: -120px; top: 50%;
-    transform: translateY(-50%);
-    width: 500px; height: 500px;
-    border: 1px solid rgba(255,255,255,0.03);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  /* ─── CONTACT ─── */
-  #contact {
-    padding: 120px 48px;
-    background: var(--white);
-  }
-
-  .contact-inner {
-    max-width: 1200px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 80px; align-items: start;
-  }
-
-  .contact-cards {
-    display: flex; flex-direction: column; gap: 16px;
-    margin-top: 48px;
-  }
-
-  .contact-card {
-    display: flex; align-items: flex-start; gap: 20px;
-    padding: 28px;
-    border: 1px solid var(--grey-light);
-    border-radius: var(--radius-xl);
-    transition: var(--transition);
-  }
-  .contact-card:hover {
-    border-color: var(--green);
-    transform: translateX(8px);
-    box-shadow: var(--shadow);
-  }
-
-  .contact-card-icon {
-    width: 48px; height: 48px;
-    border-radius: 12px;
-    background: var(--grey-light);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-    transition: background 0.3s;
-  }
-  .contact-card:hover .contact-card-icon { background: var(--green); }
-
-  .contact-card-text h4 {
-    font-family: var(--sans);
-    font-size: 12px; font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--grey-text);
-    margin-bottom: 6px;
-  }
-  .contact-card-text p {
-    font-size: 15px; font-weight: 400;
-    color: var(--black);
-    line-height: 1.5;
-  }
-
-  .map-container {
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    height: 400px;
-    margin-top: 48px;
-    background: var(--grey-light);
-    position: relative;
-  }
-  .map-container iframe {
-    width: 100%; height: 100%;
-    border: none;
-    filter: saturate(0.7) contrast(1.1);
-  }
-  .map-overlay {
-    position: absolute; top: 20px; left: 20px;
-    background: var(--white);
-    border-radius: var(--radius-lg);
-    padding: 12px 16px;
-    box-shadow: var(--shadow);
-    display: flex; align-items: center; gap: 10px;
-  }
-  .map-overlay span {
-    font-family: var(--sans);
-    font-size: 13px; font-weight: 500;
-    color: var(--black);
-  }
-
-  /* ─── FOOTER ─── */
-  footer {
-    background: var(--black);
-    padding: 64px 48px 40px;
-  }
-
-  .footer-inner {
-    max-width: 1200px; margin: 0 auto;
-  }
-
-  .footer-top {
-    display: flex; align-items: flex-start;
-    justify-content: space-between; gap: 48px;
-    margin-bottom: 48px;
-    padding-bottom: 48px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    flex-wrap: wrap;
-  }
-
-  .footer-brand p {
-    font-family: var(--sans);
-    font-size: 13px; font-weight: 300;
-    line-height: 1.7;
-    color: rgba(255,255,255,0.4);
-    max-width: 280px;
-    margin-top: 16px;
-  }
-
-  .footer-nav h5 {
-    font-family: var(--sans);
-    font-size: 11px; font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 20px;
-  }
-  .footer-nav ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .footer-nav a {
-    font-family: var(--sans);
-    font-size: 14px; font-weight: 300;
-    color: rgba(255,255,255,0.6);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-  .footer-nav a:hover { color: var(--white); }
-
-  .footer-bottom {
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 16px;
-  }
-  .footer-bottom p {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.06em;
-    color: rgba(255,255,255,0.25);
-  }
-
-  .footer-logo .nav-logo-text span:first-child { color: var(--white); }
-
-  /* ─── ANIMATIONS ─── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
-
-  /* ─── MOBILE ─── */
-  @media (max-width: 900px) {
-    nav { padding: 20px 24px; }
-    nav.scrolled { padding: 14px 24px; }
-    .nav-links { display: none; }
-
-    .hero-content { padding: 0 24px 64px; }
-    .hero-stats { display: none; }
-
-    #brand-statement { padding: 80px 24px; }
-    .brand-grid { grid-template-columns: 1fr; gap: 48px; }
-
-    #portfolio { padding: 80px 24px; }
-    .section-header { flex-direction: column; align-items: flex-start; gap: 24px; }
-    .portfolio-grid { grid-template-columns: 1fr 1fr; }
-    .portfolio-item:nth-child(1) { grid-column: span 2; height: 320px; }
-    .portfolio-item:nth-child(2) { grid-column: span 2; height: 260px; }
-    .portfolio-item:nth-child(3),
-    .portfolio-item:nth-child(4),
-    .portfolio-item:nth-child(5) { grid-column: span 1; height: 240px; }
-
-    #process { padding: 80px 24px; }
-    .process-steps { grid-template-columns: 1fr; }
-    .process-step { border-right: none; }
-
-    #inquiry { padding: 80px 24px; }
-    .inquiry-inner { grid-template-columns: 1fr; gap: 48px; }
-    .form-row { grid-template-columns: 1fr; }
-
-    #contact { padding: 80px 24px; }
-    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
-
-    #materials { padding: 60px 24px; }
-    .materials-inner { flex-direction: column; gap: 32px; }
-    .usp-divider { width: 60px; height: 1px; }
-
-    footer { padding: 48px 24px 32px; }
-    .footer-top { flex-direction: column; gap: 32px; }
-  }
-
-  /* Loading screen */
-  #loader {
-    position: fixed; inset: 0;
-    background: var(--green);
-    z-index: 99999;
-    display: flex; align-items: center; justify-content: center;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
-  }
-  #loader.hidden { opacity: 0; visibility: hidden; }
-
-  .loader-logo {
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-  }
-  .loader-logo-mark {
-    height: 48px;
-    display: flex; align-items: center; justify-content: center;
-    animation: loaderPulse 1.5s ease-in-out infinite;
-  }
-  @keyframes loaderPulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-  }
-  .loader-text {
-    font-family: var(--serif);
-    font-size: 20px; font-weight: 300;
-    color: rgba(255,255,255,0.7);
-    letter-spacing: 0.05em;
-  }
-  .loader-bar {
-    width: 120px; height: 1px;
-    background: rgba(255,255,255,0.15);
-    margin-top: 8px;
-    position: relative; overflow: hidden;
-  }
-  .loader-bar::after {
-    content: '';
-    position: absolute; top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: var(--gold);
-    animation: loaderProgress 1.2s ease-in-out forwards;
-    animation-delay: 0.2s;
-  }
-  @keyframes loaderProgress {
-    0% { left: -100%; }
-    100% { left: 100%; }
-  }
-
-  /* Mobile hamburger */
-  .nav-mobile-toggle {
-    display: none;
-    flex-direction: column; gap: 5px;
-    cursor: none; padding: 4px;
-    background: none; border: none;
-  }
-  .nav-mobile-toggle span {
-    display: block; width: 24px; height: 1.5px;
-    background: var(--black);
-    transition: var(--transition);
-  }
-  @media (max-width: 900px) {
-    .nav-mobile-toggle { display: flex; }
-  }
-
-  .mobile-menu {
-    position: fixed; inset: 0;
-    background: var(--green);
-    z-index: 999;
-    display: flex; align-items: center; justify-content: center;
-    flex-direction: column; gap: 32px;
-    transform: translateX(100%);
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .mobile-menu.open { transform: translateX(0); }
-  .mobile-menu a {
-    font-family: var(--serif);
-    font-size: 40px; font-weight: 300;
-    color: var(--white);
-    text-decoration: none;
-    opacity: 0.8;
-    transition: opacity 0.3s;
-  }
-  .mobile-menu a:hover { opacity: 1; }
-  .mobile-close {
-    position: absolute; top: 28px; right: 28px;
-    font-size: 28px; color: var(--white);
-    background: none; border: none; cursor: none;
-    opacity: 0.7;
-  }
-
-  /* Horizontal marquee */
-  .marquee-wrap {
-    overflow: hidden;
-    background: var(--green-dark);
-    padding: 16px 0;
-  }
-  .marquee-track {
-    display: flex; gap: 48px;
-    animation: marquee 20s linear infinite;
-    width: max-content;
-  }
-  .marquee-item {
-    font-family: var(--mono);
-    font-size: 11px; letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
-    white-space: nowrap;
-    display: flex; align-items: center; gap: 48px;
-  }
-  .marquee-item::after {
-    content: '✦';
-    color: var(--gold);
-    font-size: 8px;
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaudani Windows — Precision. Craft. Elegance.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --green: #0E523C;
+      --green-light: #1a6b4f;
+      --green-dark: #093d2c;
+      --white: #FFFFFF;
+      --off-white: #F8F6F2;
+      --grey-light: #F0EDE8;
+      --grey-mid: #C8C4BC;
+      --grey-text: #7A7570;
+      --black: #111110;
+      --gold: #C9A96E;
+      --gold-light: #E8D5B0;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace;
+      --radius: 4px;
+      --radius-lg: 12px;
+      --radius-xl: 24px;
+      --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow: 0 8px 40px rgba(14, 82, 60, 0.08);
+      --shadow-lg: 0 24px 80px rgba(14, 82, 60, 0.12);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--off-white);
+      color: var(--black);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, background 0.3s;
+    }
+
+    .cursor-follower {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--green);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.15s ease;
+      opacity: 0.5;
+    }
+
+    body:hover .cursor {
+      opacity: 1;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--grey-light);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--green);
+      border-radius: 2px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    nav.scrolled {
+      background: rgba(248, 246, 242, 0.92);
+      backdrop-filter: blur(20px);
+      padding: 16px 48px;
+      border-bottom: 1px solid rgba(14, 82, 60, 0.08);
+      box-shadow: 0 4px 24px rgba(14, 82, 60, 0.04);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-mark svg {
+      width: 26px;
+      height: 20px;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .nav-logo-text span:first-child {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo-text span:last-child {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--grey-text);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      opacity: 0.7;
+      transition: opacity 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--green);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--green);
+      color: var(--white) !important;
+      opacity: 1 !important;
+      padding: 10px 24px;
+      border-radius: 100px;
+      transition: var(--transition) !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    /* ─── HERO ─── */
+    #home {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(14, 82, 60, 0.85) 0%, rgba(9, 61, 44, 0.7) 40%, rgba(0, 0, 0, 0.3) 100%),
+        url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1800&q=80') center/cover no-repeat;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+
+    #home.loaded .hero-bg {
+      transform: scale(1);
+    }
+
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 48px 80px;
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .hero-tag-line {
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(52px, 7vw, 96px);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 480px;
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--green);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 100px;
+      border: none;
+      cursor: none;
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-ghost {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--white);
+    }
+
+    .btn-ghost svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.3s;
+    }
+
+    .btn-ghost:hover svg {
+      transform: translateX(4px);
+    }
+
+    .hero-stats {
+      position: absolute;
+      right: 48px;
+      bottom: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      z-index: 2;
+      opacity: 0;
+    }
+
+    .hero-stat {
+      text-align: right;
+    }
+
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 4px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .hero-scroll span {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 0.4;
+        transform: scaleY(1);
+      }
+
+      50% {
+        opacity: 0.9;
+        transform: scaleY(0.7);
+      }
+    }
+
+    /* ─── BRAND STATEMENT ─── */
+    #brand-statement {
+      background: var(--green);
+      padding: 120px 48px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .brand-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .brand-heading {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 68px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-heading em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .brand-right {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .brand-copy {
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .brand-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand-highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.04);
+      transition: var(--transition);
+    }
+
+    .brand-highlight:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(201, 169, 110, 0.3);
+      transform: translateX(4px);
+    }
+
+    .highlight-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(201, 169, 110, 0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold-light);
+      font-size: 16px;
+    }
+
+    .highlight-text h4 {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .highlight-text p {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.5;
+    }
+
+    .brand-deco {
+      position: absolute;
+      right: -80px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 400px;
+      height: 400px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .brand-deco::before {
+      content: '';
+      position: absolute;
+      inset: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 50%;
+    }
+
+    /* ─── PORTFOLIO ─── */
+    #portfolio {
+      padding: 120px 48px;
+      background: var(--off-white);
+    }
+
+    .section-header {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--green);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--green);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-pill {
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--grey-mid);
+      background: transparent;
+      color: var(--grey-text);
+      cursor: none;
+      transition: var(--transition);
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .portfolio-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+
+    .portfolio-item {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      cursor: none;
+      background: var(--grey-light);
+    }
+
+    .portfolio-item:nth-child(1) {
+      grid-column: span 7;
+      height: 500px;
+    }
+
+    .portfolio-item:nth-child(2) {
+      grid-column: span 5;
+      height: 500px;
+    }
+
+    .portfolio-item:nth-child(3) {
+      grid-column: span 4;
+      height: 380px;
+    }
+
+    .portfolio-item:nth-child(4) {
+      grid-column: span 4;
+      height: 380px;
+    }
+
+    .portfolio-item:nth-child(5) {
+      grid-column: span 4;
+      height: 380px;
+    }
+
+    .portfolio-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portfolio-item:hover .portfolio-img {
+      transform: scale(1.06);
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14, 82, 60, 0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+
+    .portfolio-overlay h3 {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--white);
+      transform: translateY(12px);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portfolio-overlay p {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 6px;
+      transform: translateY(12px);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+    }
+
+    .portfolio-item:hover .portfolio-overlay h3,
+    .portfolio-item:hover .portfolio-overlay p {
+      transform: translateY(0);
+    }
+
+    .portfolio-tag {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--green);
+      padding: 5px 12px;
+      border-radius: 100px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* ─── VIDEO SECTION ─── */
+    #showcase {
+      height: 70vh;
+      min-height: 500px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .showcase-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(14, 82, 60, 0.6), rgba(9, 61, 44, 0.8)),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80') center/cover no-repeat;
+      transform: translateY(0);
+    }
+
+    .showcase-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 48px;
+    }
+
+    .showcase-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+    }
+
+    .showcase-quote {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 72px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      max-width: 800px;
+      margin: 0 auto 40px;
+    }
+
+    .showcase-quote em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .showcase-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto;
+      opacity: 0.6;
+    }
+
+    /* ─── PROCESS ─── */
+    #process {
+      padding: 120px 48px;
+      background: var(--white);
+      position: relative;
+    }
+
+    .process-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 64px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--grey-light);
+    }
+
+    .process-step {
+      padding: 48px 40px;
+      background: var(--white);
+      position: relative;
+      transition: var(--transition);
+      border-right: 1px solid var(--grey-light);
+      border-bottom: 1px solid var(--grey-light);
+    }
+
+    .process-step:last-child {
+      border-right: none;
+    }
+
+    .process-step:hover {
+      background: var(--green);
+      z-index: 1;
+    }
+
+    .step-number {
+      font-family: var(--serif);
+      font-size: 64px;
+      font-weight: 300;
+      color: var(--grey-light);
+      line-height: 1;
+      margin-bottom: 24px;
+      transition: color 0.5s;
+    }
+
+    .process-step:hover .step-number {
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .step-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--grey-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 20px;
+      transition: background 0.5s;
+    }
+
+    .process-step:hover .step-icon {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 12px;
+      transition: color 0.5s;
+    }
+
+    .process-step:hover .step-title {
+      color: var(--white);
+    }
+
+    .step-desc {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--grey-text);
+      transition: color 0.5s;
+    }
+
+    .process-step:hover .step-desc {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ─── MATERIALS / USP BAND ─── */
+    #materials {
+      background: var(--off-white);
+      padding: 80px 48px;
+      border-top: 1px solid var(--grey-light);
+      border-bottom: 1px solid var(--grey-light);
+    }
+
+    .materials-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .usp-stat {
+      text-align: center;
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .usp-stat-num {
+      font-family: var(--serif);
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .usp-stat-unit {
+      font-size: 20px;
+      vertical-align: super;
+    }
+
+    .usp-stat-label {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+      margin-top: 8px;
+    }
+
+    .usp-divider {
+      width: 1px;
+      height: 64px;
+      background: var(--grey-mid);
+      flex-shrink: 0;
+    }
+
+    /* ─── INQUIRY ─── */
+    #inquiry {
+      padding: 120px 48px;
+      background: var(--green);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inquiry-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .inquiry-left .section-tag {
+      color: var(--gold-light);
+    }
+
+    .inquiry-left .section-tag::before {
+      background: var(--gold);
+    }
+
+    .inquiry-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .inquiry-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .inquiry-copy {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 48px;
+    }
+
+    .inquiry-contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+
+    .contact-link:hover {
+      color: var(--white);
+    }
+
+    .contact-link-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .inquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+      width: 100%;
+      cursor: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .form-select {
+      color: rgba(255, 255, 255, 0.7);
+      appearance: none;
+    }
+
+    .form-select option {
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    .form-textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    .btn-submit {
+      background: var(--white);
+      color: var(--green);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      border-radius: 100px;
+      border: none;
+      cursor: none;
+      transition: var(--transition);
+      align-self: flex-start;
+    }
+
+    .btn-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .inquiry-deco {
+      position: absolute;
+      left: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      padding: 120px 48px;
+      background: var(--white);
+    }
+
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 28px;
+      border: 1px solid var(--grey-light);
+      border-radius: var(--radius-xl);
+      transition: var(--transition);
+    }
+
+    .contact-card:hover {
+      border-color: var(--green);
+      transform: translateX(8px);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--grey-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+
+    .contact-card:hover .contact-card-icon {
+      background: var(--green);
+    }
+
+    .contact-card-text h4 {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+      margin-bottom: 6px;
+    }
+
+    .contact-card-text p {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1.5;
+    }
+
+    .map-container {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      height: 400px;
+      margin-top: 48px;
+      background: var(--grey-light);
+      position: relative;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: saturate(0.7) contrast(1.1);
+    }
+
+    .map-overlay {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .map-overlay span {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--black);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      padding: 64px 48px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 48px;
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .footer-brand p {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.4);
+      max-width: 280px;
+      margin-top: 16px;
+    }
+
+    .footer-nav h5 {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 20px;
+    }
+
+    .footer-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-nav a {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-bottom p {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .footer-logo .nav-logo-text span:first-child {
+      color: var(--white);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    .reveal-delay-4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 900px) {
+      nav {
+        padding: 20px 24px;
+      }
+
+      nav.scrolled {
+        padding: 14px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 0 24px 64px;
+      }
+
+      .hero-stats {
+        display: none;
+      }
+
+      #brand-statement {
+        padding: 80px 24px;
+      }
+
+      .brand-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      #portfolio {
+        padding: 80px 24px;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .portfolio-item:nth-child(1) {
+        grid-column: span 2;
+        height: 320px;
+      }
+
+      .portfolio-item:nth-child(2) {
+        grid-column: span 2;
+        height: 260px;
+      }
+
+      .portfolio-item:nth-child(3),
+      .portfolio-item:nth-child(4),
+      .portfolio-item:nth-child(5) {
+        grid-column: span 1;
+        height: 240px;
+      }
+
+      #process {
+        padding: 80px 24px;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .process-step {
+        border-right: none;
+      }
+
+      #inquiry {
+        padding: 80px 24px;
+      }
+
+      .inquiry-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      #contact {
+        padding: 80px 24px;
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      #materials {
+        padding: 60px 24px;
+      }
+
+      .materials-inner {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .usp-divider {
+        width: 60px;
+        height: 1px;
+      }
+
+      footer {
+        padding: 48px 24px 32px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        gap: 32px;
+      }
+    }
+
+    /* Loading screen */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--green);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .loader-logo-mark {
+      width: 64px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: loaderPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes loaderPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.06);
+      }
+    }
+
+    .loader-text {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.05em;
+    }
+
+    .loader-bar {
+      width: 120px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.15);
+      margin-top: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loader-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      animation: loaderProgress 1.2s ease-in-out forwards;
+      animation-delay: 0.2s;
+    }
+
+    @keyframes loaderProgress {
+      0% {
+        left: -100%;
+      }
+
+      100% {
+        left: 100%;
+      }
+    }
+
+    /* Mobile hamburger */
+    .nav-mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: none;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-mobile-toggle span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--black);
+      transition: var(--transition);
+    }
+
+    @media (max-width: 900px) {
+      .nav-mobile-toggle {
+        display: flex;
+      }
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--green);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 32px;
+      transform: translateX(100%);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu a {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .mobile-menu a:hover {
+      opacity: 1;
+    }
+
+    .mobile-close {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      font-size: 28px;
+      color: var(--white);
+      background: none;
+      border: none;
+      cursor: none;
+      opacity: 0.7;
+    }
+
+    /* Horizontal marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--green-dark);
+      padding: 16px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-item {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .marquee-item::after {
+      content: '✦';
+      color: var(--gold);
+      font-size: 8px;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- Loader -->
-<div id="loader">
-  <div class="loader-logo">
-    <div class="loader-logo-mark">
-      <img src="Gw_logo_green.png" alt="Gaudani Windows Logo" style="height: 100%; width: auto; object-fit: contain;">
-    </div>
-    <div class="loader-text">Gaudani Windows</div>
-    <div class="loader-bar"></div>
-  </div>
-</div>
-
-<!-- Cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-follower" id="cursorFollower"></div>
-
-<!-- Mobile Menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-close" id="mobileClose">✕</button>
-  <a href="#home" onclick="closeMobileMenu()">Home</a>
-  <a href="#portfolio" onclick="closeMobileMenu()">Portfolio</a>
-  <a href="#process" onclick="closeMobileMenu()">Process</a>
-  <a href="#inquiry" onclick="closeMobileMenu()">Inquiry</a>
-  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
-</div>
-
-<!-- NAV -->
-<nav id="mainNav">
-  <a href="#home" class="nav-logo">
-    <div class="nav-logo-mark">
-      <img src="Gw_logo_green.png" alt="Gaudani Windows Logo" style="width: 100%; height: 100%; object-fit: contain;">
-    </div>
-    <div class="nav-logo-text">
-      <span>Gaudani</span>
-      <span>Windows</span>
-    </div>
-  </a>
-
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#inquiry">Inquiry</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#inquiry" class="nav-cta">Start Project</a></li>
-  </ul>
-
-  <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- ─── HERO ─── -->
-<section id="home">
-  <div class="hero-bg" id="heroBg"></div>
-  <div class="hero-noise"></div>
-
-  <div class="hero-content">
-    <div class="hero-tag">
-      <div class="hero-tag-line"></div>
-      Premium Windows & Facade Systems · Ahmedabad
-    </div>
-    <h1 class="hero-h1">Where Light<br>Meets <em>Architecture</em></h1>
-    <p class="hero-sub">Custom aluminium and uPVC windows, doors, and facade systems — engineered with precision, crafted for the finest spaces across India.</p>
-    <div class="hero-actions">
-      <a href="#inquiry" class="btn-primary">Start Your Project</a>
-      <a href="#portfolio" class="btn-ghost">
-        View Portfolio
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M3 8h10M9 4l4 4-4 4"/>
-        </svg>
-      </a>
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-logo">
+      <div class="loader-logo-mark">
+        <img src="Gw_logo_green.png" alt="Gaudani Windows Logo" style="height: 100%; width: auto; object-fit: contain;">
+      </div>
+      <div class="loader-text">Gaudani Windows</div>
+      <div class="loader-bar"></div>
     </div>
   </div>
 
-  <div class="hero-stats">
-    <div class="hero-stat">
-      <div class="hero-stat-num">20<span style="font-size:20px">yr</span></div>
-      <div class="hero-stat-label">Warranty</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">Pan</div>
-      <div class="hero-stat-label">India Coverage</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">100%</div>
-      <div class="hero-stat-label">Custom Built</div>
-    </div>
+  <!-- Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="#home" onclick="closeMobileMenu()">Home</a>
+    <a href="#portfolio" onclick="closeMobileMenu()">Portfolio</a>
+    <a href="#process" onclick="closeMobileMenu()">Process</a>
+    <a href="#inquiry" onclick="closeMobileMenu()">Inquiry</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
   </div>
 
-  <div class="hero-scroll">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
+  <!-- NAV -->
+  <nav id="mainNav">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-mark">
+        <img src="Gw_logo_green.png" alt="Gaudani Windows Logo" style="height: 100%; width: auto; object-fit: contain;">
+      </div>
+      <div class="nav-logo-text">
+        <span>Gaudani</span>
+        <span>Windows</span>
+      </div>
+    </a>
 
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <div class="marquee-item">Aluminium Windows</div>
-    <div class="marquee-item">uPVC Systems</div>
-    <div class="marquee-item">Facade Solutions</div>
-    <div class="marquee-item">Custom Doors</div>
-    <div class="marquee-item">Villa Projects</div>
-    <div class="marquee-item">Hospitality Fit-outs</div>
-    <div class="marquee-item">Pan India Delivery</div>
-    <div class="marquee-item">10–20 Year Warranty</div>
-    <!-- duplicate for seamless loop -->
-    <div class="marquee-item">Aluminium Windows</div>
-    <div class="marquee-item">uPVC Systems</div>
-    <div class="marquee-item">Facade Solutions</div>
-    <div class="marquee-item">Custom Doors</div>
-    <div class="marquee-item">Villa Projects</div>
-    <div class="marquee-item">Hospitality Fit-outs</div>
-    <div class="marquee-item">Pan India Delivery</div>
-    <div class="marquee-item">10–20 Year Warranty</div>
-  </div>
-</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#inquiry">Inquiry</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#inquiry" class="nav-cta">Start Project</a></li>
+    </ul>
 
-<!-- ─── BRAND STATEMENT ─── -->
-<section id="brand-statement">
-  <div class="brand-deco"></div>
-  <div class="brand-grid">
-    <div>
-      <h2 class="brand-heading reveal">Crafted for<br><em>Exceptional</em><br>Spaces</h2>
-    </div>
-    <div class="brand-right reveal reveal-delay-1">
-      <p class="brand-copy">At Gaudani Windows, we don't simply manufacture — we collaborate. Every project begins with understanding your vision: the light, the view, the architecture. We engineer solutions that elevate the character of a space.</p>
-      <div class="brand-highlights">
-        <div class="brand-highlight">
-          <div class="highlight-icon">⬡</div>
-          <div class="highlight-text">
-            <h4>Fully Customized</h4>
-            <p>Every product is designed and built to your exact specifications and architectural vision.</p>
-          </div>
-        </div>
-        <div class="brand-highlight">
-          <div class="highlight-icon">◎</div>
-          <div class="highlight-text">
-            <h4>10–20 Year Warranty</h4>
-            <p>Premium materials and precision manufacturing backed by an industry-leading guarantee.</p>
-          </div>
-        </div>
-        <div class="brand-highlight">
-          <div class="highlight-icon">◈</div>
-          <div class="highlight-text">
-            <h4>Architect-Aligned</h4>
-            <p>We work directly with architects and designers — your language, your standards.</p>
-          </div>
-        </div>
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section id="home">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-noise"></div>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <div class="hero-tag-line"></div>
+        Premium Windows & Facade Systems · Ahmedabad
+      </div>
+      <h1 class="hero-h1">Where Light<br>Meets <em>Architecture</em></h1>
+      <p class="hero-sub">Custom aluminium and uPVC windows, doors, and facade systems — engineered with precision,
+        crafted for the finest spaces across India.</p>
+      <div class="hero-actions">
+        <a href="#inquiry" class="btn-primary">Start Your Project</a>
+        <a href="#portfolio" class="btn-ghost">
+          View Portfolio
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </a>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ─── PORTFOLIO ─── -->
-<section id="portfolio">
-  <div class="section-header">
-    <div>
-      <div class="section-tag reveal">Selected Work</div>
-      <h2 class="section-title reveal reveal-delay-1">Every Window,<br>a <em>Statement</em></h2>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">20<span style="font-size:20px">yr</span></div>
+        <div class="hero-stat-label">Warranty</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">Pan</div>
+        <div class="hero-stat-label">India Coverage</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Custom Built</div>
+      </div>
     </div>
-    <div class="filter-pills reveal reveal-delay-2">
-      <button class="filter-pill active">All</button>
-      <button class="filter-pill">Residential</button>
-      <button class="filter-pill">Commercial</button>
-      <button class="filter-pill">Villas</button>
-      <button class="filter-pill">Hospitality</button>
-    </div>
-  </div>
 
-  <div class="portfolio-grid">
-    <div class="portfolio-item reveal">
-      <span class="portfolio-tag">Villa · Ahmedabad</span>
-      <img class="portfolio-img" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900&q=80" alt="Luxury villa with floor-to-ceiling windows">
-      <div class="portfolio-overlay">
-        <h3>Meridian Residence</h3>
-        <p>Full facade glazing · Sliding systems · Aluminium</p>
-      </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
     </div>
-    <div class="portfolio-item reveal reveal-delay-1">
-      <span class="portfolio-tag">Commercial · Mumbai</span>
-      <img class="portfolio-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80" alt="Modern commercial glass facade">
-      <div class="portfolio-overlay">
-        <h3>The Atrium Tower</h3>
-        <p>Curtain wall facade · uPVC systems</p>
-      </div>
-    </div>
-    <div class="portfolio-item reveal reveal-delay-1">
-      <span class="portfolio-tag">Hospitality · Goa</span>
-      <img class="portfolio-img" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80" alt="Luxury resort window">
-      <div class="portfolio-overlay">
-        <h3>Seascape Resort</h3>
-        <p>Marine-grade aluminium · Full openings</p>
-      </div>
-    </div>
-    <div class="portfolio-item reveal reveal-delay-2">
-      <span class="portfolio-tag">Residential · Bangalore</span>
-      <img class="portfolio-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Residential window installation">
-      <div class="portfolio-overlay">
-        <h3>Verdant Villas</h3>
-        <p>Casement & tilt-turn · Double glazed</p>
-      </div>
-    </div>
-    <div class="portfolio-item reveal reveal-delay-3">
-      <span class="portfolio-tag">School · Surat</span>
-      <img class="portfolio-img" src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?w=600&q=80" alt="Modern school building">
-      <div class="portfolio-overlay">
-        <h3>Horizon Academy</h3>
-        <p>High-performance uPVC · Acoustic rated</p>
-      </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">Aluminium Windows</div>
+      <div class="marquee-item">uPVC Systems</div>
+      <div class="marquee-item">Facade Solutions</div>
+      <div class="marquee-item">Custom Doors</div>
+      <div class="marquee-item">Villa Projects</div>
+      <div class="marquee-item">Hospitality Fit-outs</div>
+      <div class="marquee-item">Pan India Delivery</div>
+      <div class="marquee-item">10–20 Year Warranty</div>
+      <!-- duplicate for seamless loop -->
+      <div class="marquee-item">Aluminium Windows</div>
+      <div class="marquee-item">uPVC Systems</div>
+      <div class="marquee-item">Facade Solutions</div>
+      <div class="marquee-item">Custom Doors</div>
+      <div class="marquee-item">Villa Projects</div>
+      <div class="marquee-item">Hospitality Fit-outs</div>
+      <div class="marquee-item">Pan India Delivery</div>
+      <div class="marquee-item">10–20 Year Warranty</div>
     </div>
   </div>
-</section>
 
-<!-- ─── SHOWCASE QUOTE ─── -->
-<section id="showcase">
-  <div class="showcase-bg" id="showcaseBg"></div>
-  <div class="showcase-content">
-    <div class="showcase-label">Our Philosophy</div>
-    <h2 class="showcase-quote reveal">"The finest windows disappear — leaving only <em>light, view, and silence.</em>"</h2>
-    <div class="showcase-divider reveal reveal-delay-1"></div>
-  </div>
-</section>
-
-<!-- ─── PROCESS ─── -->
-<section id="process">
-  <div class="process-inner">
-    <div class="section-header" style="max-width:100%;margin-bottom:0;">
+  <!-- ─── BRAND STATEMENT ─── -->
+  <section id="brand-statement">
+    <div class="brand-deco"></div>
+    <div class="brand-grid">
       <div>
-        <div class="section-tag reveal">How We Work</div>
-        <h2 class="section-title reveal reveal-delay-1">Six Steps to<br><em>Perfection</em></h2>
+        <h2 class="brand-heading reveal">Crafted for<br><em>Exceptional</em><br>Spaces</h2>
       </div>
-      <p class="reveal reveal-delay-2" style="font-size:15px;font-weight:300;color:var(--grey-text);max-width:360px;line-height:1.8;">Every project follows our proven process — from your first consultation to the final installation and beyond.</p>
+      <div class="brand-right reveal reveal-delay-1">
+        <p class="brand-copy">At Gaudani Windows, we don't simply manufacture — we collaborate. Every project begins
+          with understanding your vision: the light, the view, the architecture. We engineer solutions that elevate the
+          character of a space.</p>
+        <div class="brand-highlights">
+          <div class="brand-highlight">
+            <div class="highlight-icon">⬡</div>
+            <div class="highlight-text">
+              <h4>Fully Customized</h4>
+              <p>Every product is designed and built to your exact specifications and architectural vision.</p>
+            </div>
+          </div>
+          <div class="brand-highlight">
+            <div class="highlight-icon">◎</div>
+            <div class="highlight-text">
+              <h4>10–20 Year Warranty</h4>
+              <p>Premium materials and precision manufacturing backed by an industry-leading guarantee.</p>
+            </div>
+          </div>
+          <div class="brand-highlight">
+            <div class="highlight-icon">◈</div>
+            <div class="highlight-text">
+              <h4>Architect-Aligned</h4>
+              <p>We work directly with architects and designers — your language, your standards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PORTFOLIO ─── -->
+  <section id="portfolio">
+    <div class="section-header">
+      <div>
+        <div class="section-tag reveal">Selected Work</div>
+        <h2 class="section-title reveal reveal-delay-1">Every Window,<br>a <em>Statement</em></h2>
+      </div>
+      <div class="filter-pills reveal reveal-delay-2">
+        <button class="filter-pill active">All</button>
+        <button class="filter-pill">Residential</button>
+        <button class="filter-pill">Commercial</button>
+        <button class="filter-pill">Villas</button>
+        <button class="filter-pill">Hospitality</button>
+      </div>
     </div>
 
-    <div class="process-steps">
-      <div class="process-step reveal">
-        <div class="step-number">01</div>
-        <div class="step-icon">💬</div>
-        <h3 class="step-title">Understand</h3>
-        <p class="step-desc">We listen first. Your architectural vision, lifestyle needs, and project goals form the foundation of everything we create.</p>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal">
+        <span class="portfolio-tag">Villa · Ahmedabad</span>
+        <img class="portfolio-img" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900&q=80"
+          alt="Luxury villa with floor-to-ceiling windows">
+        <div class="portfolio-overlay">
+          <h3>Meridian Residence</h3>
+          <p>Full facade glazing · Sliding systems · Aluminium</p>
+        </div>
       </div>
-      <div class="process-step reveal reveal-delay-1">
-        <div class="step-number">02</div>
-        <div class="step-icon">🧭</div>
-        <h3 class="step-title">Consultation</h3>
-        <p class="step-desc">Our specialists meet with you and your architect to explore materials, systems, and design directions.</p>
+      <div class="portfolio-item reveal reveal-delay-1">
+        <span class="portfolio-tag">Commercial · Mumbai</span>
+        <img class="portfolio-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80"
+          alt="Modern commercial glass facade">
+        <div class="portfolio-overlay">
+          <h3>The Atrium Tower</h3>
+          <p>Curtain wall facade · uPVC systems</p>
+        </div>
       </div>
-      <div class="process-step reveal reveal-delay-2">
-        <div class="step-number">03</div>
-        <div class="step-icon">✦</div>
-        <h3 class="step-title">Customization</h3>
-        <p class="step-desc">Every dimension, finish, hardware, and glazing specification is tailored — nothing is off-the-shelf.</p>
+      <div class="portfolio-item reveal reveal-delay-1">
+        <span class="portfolio-tag">Hospitality · Goa</span>
+        <img class="portfolio-img" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80"
+          alt="Luxury resort window">
+        <div class="portfolio-overlay">
+          <h3>Seascape Resort</h3>
+          <p>Marine-grade aluminium · Full openings</p>
+        </div>
       </div>
-      <div class="process-step reveal">
-        <div class="step-number">04</div>
-        <div class="step-icon">⚙</div>
-        <h3 class="step-title">Manufacturing</h3>
-        <p class="step-desc">Precision CNC manufacturing with premium-grade aluminium and uPVC profiles, fabricated under strict quality control.</p>
+      <div class="portfolio-item reveal reveal-delay-2">
+        <span class="portfolio-tag">Residential · Bangalore</span>
+        <img class="portfolio-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80"
+          alt="Residential window installation">
+        <div class="portfolio-overlay">
+          <h3>Verdant Villas</h3>
+          <p>Casement & tilt-turn · Double glazed</p>
+        </div>
       </div>
-      <div class="process-step reveal reveal-delay-1">
-        <div class="step-number">05</div>
-        <div class="step-icon">🔧</div>
-        <h3 class="step-title">Installation</h3>
-        <p class="step-desc">Trained technicians handle every installation — precise, clean, and to specification. No compromises.</p>
-      </div>
-      <div class="process-step reveal reveal-delay-2">
-        <div class="step-number">06</div>
-        <div class="step-icon">◎</div>
-        <h3 class="step-title">After-Sales</h3>
-        <p class="step-desc">Our relationship doesn't end at installation. Full warranty coverage and dedicated service for the life of your windows.</p>
+      <div class="portfolio-item reveal reveal-delay-3">
+        <span class="portfolio-tag">School · Surat</span>
+        <img class="portfolio-img" src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?w=600&q=80"
+          alt="Modern school building">
+        <div class="portfolio-overlay">
+          <h3>Horizon Academy</h3>
+          <p>High-performance uPVC · Acoustic rated</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ─── USP STATS ─── -->
-<section id="materials">
-  <div class="materials-inner">
-    <div class="usp-stat reveal">
-      <div class="usp-stat-num">10<span class="usp-stat-unit">–</span>20<span class="usp-stat-unit" style="font-size:14px;">yr</span></div>
-      <div class="usp-stat-label">Warranty Coverage</div>
+  <!-- ─── SHOWCASE QUOTE ─── -->
+  <section id="showcase">
+    <div class="showcase-bg" id="showcaseBg"></div>
+    <div class="showcase-content">
+      <div class="showcase-label">Our Philosophy</div>
+      <h2 class="showcase-quote reveal">"The finest windows disappear — leaving only <em>light, view, and silence.</em>"
+      </h2>
+      <div class="showcase-divider reveal reveal-delay-1"></div>
     </div>
-    <div class="usp-divider"></div>
-    <div class="usp-stat reveal reveal-delay-1">
-      <div class="usp-stat-num">100<span class="usp-stat-unit">%</span></div>
-      <div class="usp-stat-label">Custom Built</div>
-    </div>
-    <div class="usp-divider"></div>
-    <div class="usp-stat reveal reveal-delay-2">
-      <div class="usp-stat-num">Pan</div>
-      <div class="usp-stat-label">India Delivery</div>
-    </div>
-    <div class="usp-divider"></div>
-    <div class="usp-stat reveal reveal-delay-3">
-      <div class="usp-stat-num">6</div>
-      <div class="usp-stat-label">Step Process</div>
-    </div>
-    <div class="usp-divider"></div>
-    <div class="usp-stat reveal reveal-delay-4">
-      <div class="usp-stat-num">6<span style="font-size:16px">+</span></div>
-      <div class="usp-stat-label">Segments Served</div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ─── INQUIRY ─── -->
-<section id="inquiry">
-  <div class="inquiry-deco"></div>
-  <div class="inquiry-inner">
-    <div class="inquiry-left">
-      <div class="section-tag reveal">Get in Touch</div>
-      <h2 class="inquiry-title reveal reveal-delay-1">Let's Build<br>Something <em>Remarkable</em></h2>
-      <p class="inquiry-copy reveal reveal-delay-2">Tell us about your project. Our team will respond within 24 hours with a tailored consultation plan.</p>
-      <div class="inquiry-contact-links reveal reveal-delay-3">
-        <a href="tel:+918200109813" class="contact-link">
-          <div class="contact-link-icon">📞</div>
-          +91 82001 09813
-        </a>
-        <a href="mailto:sales@gaudaniwindows.com" class="contact-link">
-          <div class="contact-link-icon">✉</div>
-          sales@gaudaniwindows.com
-        </a>
-        <a href="#contact" class="contact-link">
-          <div class="contact-link-icon">📍</div>
-          Ahmedabad, Gujarat
-        </a>
+  <!-- ─── PROCESS ─── -->
+  <section id="process">
+    <div class="process-inner">
+      <div class="section-header" style="max-width:100%;margin-bottom:0;">
+        <div>
+          <div class="section-tag reveal">How We Work</div>
+          <h2 class="section-title reveal reveal-delay-1">Six Steps to<br><em>Perfection</em></h2>
+        </div>
+        <p class="reveal reveal-delay-2"
+          style="font-size:15px;font-weight:300;color:var(--grey-text);max-width:360px;line-height:1.8;">Every project
+          follows our proven process — from your first consultation to the final installation and beyond.</p>
+      </div>
+
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-number">01</div>
+          <div class="step-icon">💬</div>
+          <h3 class="step-title">Understand</h3>
+          <p class="step-desc">We listen first. Your architectural vision, lifestyle needs, and project goals form the
+            foundation of everything we create.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-1">
+          <div class="step-number">02</div>
+          <div class="step-icon">🧭</div>
+          <h3 class="step-title">Consultation</h3>
+          <p class="step-desc">Our specialists meet with you and your architect to explore materials, systems, and
+            design directions.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <div class="step-number">03</div>
+          <div class="step-icon">✦</div>
+          <h3 class="step-title">Customization</h3>
+          <p class="step-desc">Every dimension, finish, hardware, and glazing specification is tailored — nothing is
+            off-the-shelf.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-number">04</div>
+          <div class="step-icon">⚙</div>
+          <h3 class="step-title">Manufacturing</h3>
+          <p class="step-desc">Precision CNC manufacturing with premium-grade aluminium and uPVC profiles, fabricated
+            under strict quality control.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-1">
+          <div class="step-number">05</div>
+          <div class="step-icon">🔧</div>
+          <h3 class="step-title">Installation</h3>
+          <p class="step-desc">Trained technicians handle every installation — precise, clean, and to specification. No
+            compromises.</p>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <div class="step-number">06</div>
+          <div class="step-icon">◎</div>
+          <h3 class="step-title">After-Sales</h3>
+          <p class="step-desc">Our relationship doesn't end at installation. Full warranty coverage and dedicated
+            service for the life of your windows.</p>
+        </div>
       </div>
     </div>
-    <div class="inquiry-form reveal reveal-delay-1">
-      <div class="form-row">
+  </section>
+
+  <!-- ─── USP STATS ─── -->
+  <section id="materials">
+    <div class="materials-inner">
+      <div class="usp-stat reveal">
+        <div class="usp-stat-num">10<span class="usp-stat-unit">–</span>20<span class="usp-stat-unit"
+            style="font-size:14px;">yr</span></div>
+        <div class="usp-stat-label">Warranty Coverage</div>
+      </div>
+      <div class="usp-divider"></div>
+      <div class="usp-stat reveal reveal-delay-1">
+        <div class="usp-stat-num">100<span class="usp-stat-unit">%</span></div>
+        <div class="usp-stat-label">Custom Built</div>
+      </div>
+      <div class="usp-divider"></div>
+      <div class="usp-stat reveal reveal-delay-2">
+        <div class="usp-stat-num">Pan</div>
+        <div class="usp-stat-label">India Delivery</div>
+      </div>
+      <div class="usp-divider"></div>
+      <div class="usp-stat reveal reveal-delay-3">
+        <div class="usp-stat-num">6</div>
+        <div class="usp-stat-label">Step Process</div>
+      </div>
+      <div class="usp-divider"></div>
+      <div class="usp-stat reveal reveal-delay-4">
+        <div class="usp-stat-num">6<span style="font-size:16px">+</span></div>
+        <div class="usp-stat-label">Segments Served</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── INQUIRY ─── -->
+  <section id="inquiry">
+    <div class="inquiry-deco"></div>
+    <div class="inquiry-inner">
+      <div class="inquiry-left">
+        <div class="section-tag reveal">Get in Touch</div>
+        <h2 class="inquiry-title reveal reveal-delay-1">Let's Build<br>Something <em>Remarkable</em></h2>
+        <p class="inquiry-copy reveal reveal-delay-2">Tell us about your project. Our team will respond within 24 hours
+          with a tailored consultation plan.</p>
+        <div class="inquiry-contact-links reveal reveal-delay-3">
+          <a href="tel:+918200109813" class="contact-link">
+            <div class="contact-link-icon">📞</div>
+            +91 82001 09813
+          </a>
+          <a href="mailto:sales@gaudaniwindows.com" class="contact-link">
+            <div class="contact-link-icon">✉</div>
+            sales@gaudaniwindows.com
+          </a>
+          <a href="#contact" class="contact-link">
+            <div class="contact-link-icon">📍</div>
+            Ahmedabad, Gujarat
+          </a>
+        </div>
+      </div>
+      <div class="inquiry-form reveal reveal-delay-1">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" placeholder="+91 00000 00000">
+          </div>
+        </div>
         <div class="form-group">
-          <label class="form-label">Full Name</label>
-          <input type="text" class="form-input" placeholder="Your name">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="your@email.com">
         </div>
         <div class="form-group">
-          <label class="form-label">Phone</label>
-          <input type="tel" class="form-input" placeholder="+91 00000 00000">
+          <label class="form-label">Project Type</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select project type</option>
+            <option>Residential Villa</option>
+            <option>Apartment / Flat</option>
+            <option>Commercial Building</option>
+            <option>Hospitality / Resort</option>
+            <option>School / Institution</option>
+            <option>Other</option>
+          </select>
         </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Describe your project, timeline, and requirements..."></textarea>
+        </div>
+        <button class="btn-submit" type="button" onclick="handleSubmit()">Request Consultation</button>
       </div>
-      <div class="form-group">
-        <label class="form-label">Email</label>
-        <input type="email" class="form-input" placeholder="your@email.com">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Project Type</label>
-        <select class="form-select">
-          <option value="" disabled selected>Select project type</option>
-          <option>Residential Villa</option>
-          <option>Apartment / Flat</option>
-          <option>Commercial Building</option>
-          <option>Hospitality / Resort</option>
-          <option>School / Institution</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Message</label>
-        <textarea class="form-textarea" placeholder="Describe your project, timeline, and requirements..."></textarea>
-      </div>
-      <button class="btn-submit" type="button" onclick="handleSubmit()">Request Consultation</button>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ─── CONTACT ─── -->
-<section id="contact">
-  <div class="contact-inner">
-    <div>
-      <div class="section-tag reveal">Find Us</div>
-      <h2 class="section-title reveal reveal-delay-1">Visit or<br><em>Call Us</em></h2>
-      <div class="contact-cards">
-        <div class="contact-card reveal">
-          <div class="contact-card-icon">📍</div>
-          <div class="contact-card-text">
-            <h4>Location</h4>
-            <p>Ahmedabad, Gujarat<br>Pan India Projects Served</p>
+  <!-- ─── CONTACT ─── -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div>
+        <div class="section-tag reveal">Find Us</div>
+        <h2 class="section-title reveal reveal-delay-1">Visit or<br><em>Call Us</em></h2>
+        <div class="contact-cards">
+          <div class="contact-card reveal">
+            <div class="contact-card-icon">📍</div>
+            <div class="contact-card-text">
+              <h4>Location</h4>
+              <p>Ahmedabad, Gujarat<br>Pan India Projects Served</p>
+            </div>
           </div>
-        </div>
-        <div class="contact-card reveal reveal-delay-1">
-          <div class="contact-card-icon">📞</div>
-          <div class="contact-card-text">
-            <h4>Phone</h4>
-            <p>+91 82001 09813</p>
+          <div class="contact-card reveal reveal-delay-1">
+            <div class="contact-card-icon">📞</div>
+            <div class="contact-card-text">
+              <h4>Phone</h4>
+              <p>+91 82001 09813</p>
+            </div>
           </div>
-        </div>
-        <div class="contact-card reveal reveal-delay-2">
-          <div class="contact-card-icon">✉</div>
-          <div class="contact-card-text">
-            <h4>Email</h4>
-            <p>sales@gaudaniwindows.com</p>
+          <div class="contact-card reveal reveal-delay-2">
+            <div class="contact-card-icon">✉</div>
+            <div class="contact-card-text">
+              <h4>Email</h4>
+              <p>sales@gaudaniwindows.com</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div>
-      <div style="margin-bottom:8px;" class="reveal">
-        <div class="section-tag">Location</div>
-      </div>
-      <div class="map-container reveal reveal-delay-1">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235013.64688696572!2d72.41492173339358!3d23.020158840754776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e848aba5bd449%3A0x4fcedd11614f6516!2sAhmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1713000000000!5m2!1sen!2sin"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title="Gaudani Windows — Ahmedabad">
-        </iframe>
-        <div class="map-overlay">
-          <span>📍</span>
-          <span>Ahmedabad, Gujarat</span>
+      <div>
+        <div style="margin-bottom:8px;" class="reveal">
+          <div class="section-tag">Location</div>
+        </div>
+        <div class="map-container reveal reveal-delay-1">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235013.64688696572!2d72.41492173339358!3d23.020158840754776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e848aba5bd449%3A0x4fcedd11614f6516!2sAhmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1713000000000!5m2!1sen!2sin"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Gaudani Windows — Ahmedabad">
+          </iframe>
+          <div class="map-overlay">
+            <span>📍</span>
+            <span>Ahmedabad, Gujarat</span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ─── FOOTER ─── -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="#home" class="nav-logo footer-logo" style="text-decoration:none;">
-          <div class="nav-logo-mark">
-            <img src="Gw_logo_green.png" alt="Gaudani Windows Logo" style="height: 100%; width: auto; object-fit: contain;">
-          </div>
-          <div class="nav-logo-text">
-            <span>Gaudani</span>
-            <span style="color:rgba(255,255,255,0.3);">Windows</span>
-          </div>
-        </a>
-        <p>Precision-engineered windows, doors, and facade systems for India's finest architectural projects. Est. 2025.</p>
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo footer-logo" style="text-decoration:none;">
+            <div class="nav-logo-mark">
+              <img src="Gw_logo_green.png" alt="Gaudani Windows Logo"
+                style="height: 100%; width: auto; object-fit: contain;">
+            </div>
+            <div class="nav-logo-text">
+              <span>Gaudani</span>
+              <span style="color:rgba(255,255,255,0.3);">Windows</span>
+            </div>
+          </a>
+          <p>Precision-engineered windows, doors, and facade systems for India's finest architectural projects. Est.
+            2025.</p>
+        </div>
+
+        <div class="footer-nav">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#inquiry">Inquiry</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav">
+          <h5>Segments</h5>
+          <ul>
+            <li><a href="#portfolio">Residential</a></li>
+            <li><a href="#portfolio">Commercial</a></li>
+            <li><a href="#portfolio">Villas</a></li>
+            <li><a href="#portfolio">Hospitality</a></li>
+            <li><a href="#portfolio">Schools</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+918200109813">+91 82001 09813</a></li>
+            <li><a href="mailto:sales@gaudaniwindows.com">sales@gaudaniwindows.com</a></li>
+            <li><a href="#contact">Ahmedabad, Gujarat</a></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="footer-nav">
-        <h5>Navigation</h5>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#process">Our Process</a></li>
-          <li><a href="#inquiry">Inquiry</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-nav">
-        <h5>Segments</h5>
-        <ul>
-          <li><a href="#portfolio">Residential</a></li>
-          <li><a href="#portfolio">Commercial</a></li>
-          <li><a href="#portfolio">Villas</a></li>
-          <li><a href="#portfolio">Hospitality</a></li>
-          <li><a href="#portfolio">Schools</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-nav">
-        <h5>Contact</h5>
-        <ul>
-          <li><a href="tel:+918200109813">+91 82001 09813</a></li>
-          <li><a href="mailto:sales@gaudaniwindows.com">sales@gaudaniwindows.com</a></li>
-          <li><a href="#contact">Ahmedabad, Gujarat</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p>© 2025 Gaudani Windows. All rights reserved.</p>
+        <p>Ahmedabad · Pan India</p>
       </div>
     </div>
+  </footer>
 
-    <div class="footer-bottom">
-      <p>© 2025 Gaudani Windows. All rights reserved.</p>
-      <p>Ahmedabad · Pan India</p>
-    </div>
-  </div>
-</footer>
-
-<script>
-  // ─── LOADER ───
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      document.getElementById('loader').classList.add('hidden');
-      document.getElementById('home').classList.add('loaded');
-      initHeroAnimations();
-    }, 1600);
-  });
-
-  // ─── CURSOR ───
-  const cursor = document.getElementById('cursor');
-  const follower = document.getElementById('cursorFollower');
-  let mx = 0, my = 0, fx = 0, fy = 0;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px';
-    cursor.style.top = my + 'px';
-  });
-
-  function animateFollower() {
-    fx += (mx - fx) * 0.12;
-    fy += (my - fy) * 0.12;
-    follower.style.left = fx + 'px';
-    follower.style.top = fy + 'px';
-    requestAnimationFrame(animateFollower);
-  }
-  animateFollower();
-
-  document.querySelectorAll('a, button, .portfolio-item, .filter-pill').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.style.width = '16px';
-      cursor.style.height = '16px';
-      cursor.style.background = 'var(--gold)';
-      follower.style.width = '60px';
-      follower.style.height = '60px';
-      follower.style.borderColor = 'var(--gold)';
+  <script>
+    // ─── LOADER ───
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        document.getElementById('home').classList.add('loaded');
+        initHeroAnimations();
+      }, 1600);
     });
-    el.addEventListener('mouseleave', () => {
-      cursor.style.width = '8px';
-      cursor.style.height = '8px';
-      cursor.style.background = 'var(--green)';
-      follower.style.width = '36px';
-      follower.style.height = '36px';
-      follower.style.borderColor = 'var(--green)';
+
+    // ─── CURSOR ───
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursorFollower');
+    let mx = 0, my = 0, fx = 0, fy = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
     });
-  });
 
-  // ─── SCROLL HANDLER (NAV + PARALLAX) ───
-  const nav = document.getElementById('mainNav');
-  const heroBgEl = document.getElementById('heroBg');
-  const showcaseBgEl = document.getElementById('showcaseBg');
-  const homeSection = document.querySelector('#home');
+    function animateFollower() {
+      fx += (mx - fx) * 0.12;
+      fy += (my - fy) * 0.12;
+      follower.style.left = fx + 'px';
+      follower.style.top = fy + 'px';
+      requestAnimationFrame(animateFollower);
+    }
+    animateFollower();
 
-  function handleScroll() {
-    const scrollY = window.scrollY;
+    document.querySelectorAll('a, button, .portfolio-item, .filter-pill').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '16px';
+        cursor.style.height = '16px';
+        cursor.style.background = 'var(--gold)';
+        follower.style.width = '60px';
+        follower.style.height = '60px';
+        follower.style.borderColor = 'var(--gold)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '8px';
+        cursor.style.height = '8px';
+        cursor.style.background = 'var(--green)';
+        follower.style.width = '36px';
+        follower.style.height = '36px';
+        follower.style.borderColor = 'var(--green)';
+      });
+    });
 
-    // Navbar Background
-    if (scrollY > 60) nav.classList.add('scrolled');
-    else nav.classList.remove('scrolled');
+    // ─── NAV SCROLL ───
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
 
-    // Navbar Logo Color (Hero Section)
-    if (homeSection) {
-      const heroHeight = homeSection.offsetHeight;
-      if (scrollY < heroHeight - 80) {
-        nav.classList.add('hero-nav');
-        if (scrollY < 10) initHeroAnimations(true); // Re-trigger hero animations when at the very top
-      } else {
-        nav.classList.remove('hero-nav');
-        resetHeroAnimations(); // Prepare for re-animation
+    // ─── HERO ANIMATIONS ───
+    function initHeroAnimations() {
+      const tag = document.querySelector('.hero-tag');
+      const h1 = document.querySelector('.hero-h1');
+      const sub = document.querySelector('.hero-sub');
+      const actions = document.querySelector('.hero-actions');
+      const stats = document.querySelector('.hero-stats');
+
+      function anim(el, delay) {
+        if (!el) return;
+        el.style.transition = `opacity 1s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform 1s cubic-bezier(0.22,1,0.36,1) ${delay}s`;
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
       }
+
+      anim(tag, 0.1);
+      anim(h1, 0.3);
+      anim(sub, 0.55);
+      anim(actions, 0.75);
+      setTimeout(() => {
+        if (stats) {
+          stats.style.transition = 'opacity 1s ease 0s';
+          stats.style.opacity = '1';
+        }
+      }, 900);
     }
 
-    // Parallax Effects
-    requestAnimationFrame(() => {
-      if (heroBgEl) heroBgEl.style.transform = `scale(1) translateY(${scrollY * 0.3}px)`;
-      if (showcaseBgEl) {
-        const rect = showcaseBgEl.parentElement.getBoundingClientRect();
-        showcaseBgEl.style.transform = `translateY(${-rect.top * 0.2}px)`;
+    // ─── SCROLL REVEAL ───
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ─── FILTER PILLS ───
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', function () {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // ─── PARALLAX ───
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const heroBg = document.getElementById('heroBg');
+      const showcaseBg = document.getElementById('showcaseBg');
+      if (heroBg) heroBg.style.transform = `scale(1) translateY(${scrollY * 0.3}px)`;
+      if (showcaseBg) {
+        const rect = showcaseBg.parentElement.getBoundingClientRect();
+        showcaseBg.style.transform = `translateY(${-rect.top * 0.2}px)`;
       }
     });
-  }
 
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
-
-  // ─── HERO ANIMATIONS ───
-  function initHeroAnimations(isReset = false) {
-    const tag = document.querySelector('.hero-tag');
-    const h1 = document.querySelector('.hero-h1');
-    const sub = document.querySelector('.hero-sub');
-    const actions = document.querySelector('.hero-actions');
-    const stats = document.querySelector('.hero-stats');
-
-    const duration = 5; // 5 seconds as requested
-
-    function anim(el, delay, offset) {
-      if (!el) return;
-      if (isReset && el.style.opacity === '1' && el.dataset.animating !== 'true') return; 
-      
-      el.dataset.animating = 'true';
-      el.style.transition = `opacity ${duration}s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform ${duration}s cubic-bezier(0.22,1,0.36,1) ${delay}s`;
-      el.style.opacity = '1';
-      el.style.transform = 'translateY(0)';
-      setTimeout(() => el.dataset.animating = 'false', (duration + delay) * 1000);
+    // ─── MOBILE MENU ───
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+    });
+    document.getElementById('mobileClose').addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
     }
 
-    anim(tag, 0.1, 20);
-    anim(h1, 0.3, 40);
-    anim(sub, 0.55, 20);
-    anim(actions, 0.75, 20);
-    setTimeout(() => {
-      if (stats) {
-        stats.style.transition = `opacity ${duration}s ease 0s`;
-        stats.style.opacity = '1';
-      }
-    }, 900);
-  }
+    // ─── FORM SUBMIT ───
+    function handleSubmit() {
+      const btn = document.querySelector('.btn-submit');
+      btn.textContent = 'Sending…';
+      btn.style.opacity = '0.7';
+      setTimeout(() => {
+        btn.textContent = '✓ Request Sent';
+        btn.style.background = 'var(--gold-light)';
+        btn.style.opacity = '1';
+      }, 1500);
+    }
 
-  function resetHeroAnimations() {
-    const elements = ['.hero-tag', '.hero-h1', '.hero-sub', '.hero-actions', '.hero-stats'];
-    elements.forEach(sel => {
-      const el = document.querySelector(sel);
-      if (el && el.style.opacity === '1') {
-        el.style.transition = 'none';
-        el.style.opacity = '0';
-        el.style.transform = sel === '.hero-h1' ? 'translateY(40px)' : (sel === '.hero-stats' ? 'none' : 'translateY(20px)');
-      }
+    // ─── SMOOTH ANCHOR SCROLL ───
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
     });
-  }
-
-  // ─── SCROLL REVEAL ───
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // ─── FILTER PILLS ───
-  document.querySelectorAll('.filter-pill').forEach(pill => {
-    pill.addEventListener('click', function() {
-      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      this.classList.add('active');
-    });
-  });
-
-
-  // ─── MOBILE MENU ───
-  const mobileMenu = document.getElementById('mobileMenu');
-  document.getElementById('mobileToggle').addEventListener('click', () => {
-    mobileMenu.classList.add('open');
-  });
-  document.getElementById('mobileClose').addEventListener('click', () => {
-    mobileMenu.classList.remove('open');
-  });
-  function closeMobileMenu() {
-    mobileMenu.classList.remove('open');
-  }
-
-  // ─── FORM SUBMIT ───
-  function handleSubmit() {
-    const btn = document.querySelector('.btn-submit');
-    btn.textContent = 'Sending…';
-    btn.style.opacity = '0.7';
-    setTimeout(() => {
-      btn.textContent = '✓ Request Sent';
-      btn.style.background = 'var(--gold-light)';
-      btn.style.opacity = '1';
-    }, 1500);
-  }
-
-  // ─── SMOOTH ANCHOR SCROLL ───
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const href = a.getAttribute('href');
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        const targetPos = target.offsetTop;
-        const duration = 5; // 5 seconds as requested
-
-        const scrollObj = { y: window.scrollY };
-        gsap.to(scrollObj, {
-          y: targetPos,
-          duration: duration,
-          ease: "power4.inOut",
-          onUpdate: () => window.scrollTo(0, scrollObj.y),
-          onComplete: () => {
-            if (href === '#home') initHeroAnimations(true);
-          }
-        });
-      }
-    });
-  });
-</script>
+  </script>
 </body>
+
 </html>
