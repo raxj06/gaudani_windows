@@ -264,10 +264,14 @@
       font-weight: 400;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--black);
+      color: var(--white);
       opacity: 0.7;
-      transition: opacity 0.3s;
+      transition: color 0.4s ease, opacity 0.3s;
       position: relative;
+    }
+
+    nav.scrolled .nav-links a {
+      color: var(--black);
     }
 
     .nav-links a::after {
@@ -1666,8 +1670,12 @@
       display: block;
       width: 24px;
       height: 1.5px;
-      background: var(--black);
+      background: var(--white);
       transition: var(--transition);
+    }
+
+    nav.scrolled .nav-mobile-toggle span {
+      background: var(--black);
     }
 
     @media (max-width: 900px) {
@@ -2306,38 +2314,87 @@
       });
     });
 
-    // ─── NAV SCROLL ───
-    const nav = document.getElementById('mainNav');
+    // ─── GLOBAL SCROLL HANDLER ───
+    let isAtTop = true;
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 60) nav.classList.add('scrolled');
+      const scrollY = window.scrollY;
+      const heroBg = document.getElementById('heroBg');
+      const showcaseBg = document.getElementById('showcaseBg');
+      const nav = document.getElementById('mainNav');
+
+      // Nav state
+      if (scrollY > 60) nav.classList.add('scrolled');
       else nav.classList.remove('scrolled');
+
+      // Hero Reset & Parallax
+      if (scrollY <= 5) {
+        if (!isAtTop) {
+          isAtTop = true;
+          if (heroBg) {
+            heroBg.style.transition = 'transform 6s cubic-bezier(0.22, 1, 0.36, 1)';
+            heroBg.style.transform = 'scale(1) translateY(0)';
+          }
+          initHeroAnimations(true);
+        }
+      } else {
+        isAtTop = false;
+        if (heroBg) {
+          heroBg.style.transition = 'none';
+          heroBg.style.transform = `scale(1) translateY(${scrollY * 0.3}px)`;
+        }
+      }
+
+      // Showcase Parallax
+      if (showcaseBg) {
+        const rect = showcaseBg.parentElement.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          showcaseBg.style.transform = `translateY(${-rect.top * 0.2}px)`;
+        }
+      }
     });
 
     // ─── HERO ANIMATIONS ───
-    function initHeroAnimations() {
+    function initHeroAnimations(isReset = false) {
       const tag = document.querySelector('.hero-tag');
       const h1 = document.querySelector('.hero-h1');
       const sub = document.querySelector('.hero-sub');
       const actions = document.querySelector('.hero-actions');
       const stats = document.querySelector('.hero-stats');
 
+      if (isReset) {
+        [tag, h1, sub, actions].forEach(el => {
+          if (el) {
+            el.style.transition = 'none';
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+          }
+        });
+        if (stats) {
+          stats.style.transition = 'none';
+          stats.style.opacity = '0';
+        }
+        // Force reflow
+        tag?.offsetHeight;
+      }
+
       function anim(el, delay) {
         if (!el) return;
-        el.style.transition = `opacity 1s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform 1s cubic-bezier(0.22,1,0.36,1) ${delay}s`;
+        el.style.transition = `opacity 2s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform 2s cubic-bezier(0.22,1,0.36,1) ${delay}s`;
         el.style.opacity = '1';
         el.style.transform = 'translateY(0)';
       }
 
-      anim(tag, 0.1);
-      anim(h1, 0.3);
-      anim(sub, 0.55);
-      anim(actions, 0.75);
+      anim(tag, 0.2);
+      anim(h1, 0.5);
+      anim(sub, 0.8);
+      anim(actions, 1.1);
+      
       setTimeout(() => {
         if (stats) {
-          stats.style.transition = 'opacity 1s ease 0s';
+          stats.style.transition = 'opacity 2s ease 0s';
           stats.style.opacity = '1';
         }
-      }, 900);
+      }, 1500);
     }
 
     // ─── SCROLL REVEAL ───
@@ -2379,18 +2436,6 @@
           }
         });
       });
-    });
-
-    // ─── PARALLAX ───
-    window.addEventListener('scroll', () => {
-      const scrollY = window.scrollY;
-      const heroBg = document.getElementById('heroBg');
-      const showcaseBg = document.getElementById('showcaseBg');
-      if (heroBg) heroBg.style.transform = `scale(1) translateY(${scrollY * 0.3}px)`;
-      if (showcaseBg) {
-        const rect = showcaseBg.parentElement.getBoundingClientRect();
-        showcaseBg.style.transform = `translateY(${-rect.top * 0.2}px)`;
-      }
     });
 
     // ─── MOBILE MENU ───
