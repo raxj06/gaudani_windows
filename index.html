@@ -45,7 +45,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
       font-size: 16px;
     }
 
@@ -148,6 +147,15 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .nav-logo-mark img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      border-radius: var(--radius-lg);
     }
 
     .nav-logo-mark svg {
@@ -159,6 +167,7 @@
       display: flex;
       flex-direction: column;
       line-height: 1;
+      align-items: flex-start;
     }
 
     .nav-logo-text span:first-child {
@@ -178,6 +187,7 @@
       color: rgba(255, 255, 255, 0.7);
       text-transform: uppercase;
       margin-top: 2px;
+      margin-left: 4px; /* Optical alignment under the 'G' */
       transition: color 0.4s ease;
     }
 
@@ -1519,11 +1529,16 @@
       width: 64px;
       height: 64px;
       background: rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
       display: flex;
       align-items: center;
       justify-content: center;
       animation: loaderPulse 1.5s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .loader-logo-mark img {
+      border-radius: var(--radius-lg);
     }
 
     @keyframes loaderPulse {
@@ -2377,8 +2392,8 @@
           
           gsap.to(scrollObj, {
             y: targetScroll,
-            duration: 6,
-            ease: "power2.inOut",
+            duration: 1.5,
+            ease: "power2.out",
             onUpdate: () => window.scrollTo(0, scrollObj.y)
           });
         }
