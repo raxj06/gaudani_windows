@@ -17,6 +17,9 @@ Format: [Date] - [Version] - [Type]
 - Improved logo typography alignment by setting `align-items: flex-start` and adding a `4px` optical margin to "WINDOWS" to ensure it aligns perfectly under the "G" of "Gaudani".
 - Optimized internal link smooth scroll by removing conflicting CSS `scroll-behavior: smooth`, reducing duration to `1.5s`, and switching to `power2.out` easing to eliminate the "pause" delay.
 - Implemented functional portfolio filtering with smooth scale and fade transitions.
+- Implemented comprehensive on-page SEO (Meta tags, Open Graph, Twitter cards, and JSON-LD Structured Data).
+- Added site favicon using the brand logo.
+- Fixed mobile menu close button clickability by adjusting `z-index` layers.
 
 ### Technical Details
 - Analyzed `index.html` structure (2390 lines).
