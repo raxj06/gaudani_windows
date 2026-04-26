@@ -676,6 +676,7 @@
       position: relative;
       cursor: none;
       background: var(--grey-light);
+      transition: opacity 0.4s ease, transform 0.4s ease, var(--transition);
     }
 
     .portfolio-item:nth-child(1) {
@@ -1876,16 +1877,16 @@
         <h2 class="section-title reveal reveal-delay-1">Every Window,<br>a <em>Statement</em></h2>
       </div>
       <div class="filter-pills reveal reveal-delay-2">
-        <button class="filter-pill active">All</button>
-        <button class="filter-pill">Residential</button>
-        <button class="filter-pill">Commercial</button>
-        <button class="filter-pill">Villas</button>
-        <button class="filter-pill">Hospitality</button>
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="residential">Residential</button>
+        <button class="filter-pill" data-filter="commercial">Commercial</button>
+        <button class="filter-pill" data-filter="villas">Villas</button>
+        <button class="filter-pill" data-filter="hospitality">Hospitality</button>
       </div>
     </div>
 
     <div class="portfolio-grid">
-      <div class="portfolio-item reveal">
+      <div class="portfolio-item reveal" data-category="villas">
         <span class="portfolio-tag">Villa · Ahmedabad</span>
         <img class="portfolio-img" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900&q=80"
           alt="Luxury villa with floor-to-ceiling windows">
@@ -1894,7 +1895,7 @@
           <p>Full facade glazing · Sliding systems · Aluminium</p>
         </div>
       </div>
-      <div class="portfolio-item reveal reveal-delay-1">
+      <div class="portfolio-item reveal reveal-delay-1" data-category="commercial">
         <span class="portfolio-tag">Commercial · Mumbai</span>
         <img class="portfolio-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80"
           alt="Modern commercial glass facade">
@@ -1903,7 +1904,7 @@
           <p>Curtain wall facade · uPVC systems</p>
         </div>
       </div>
-      <div class="portfolio-item reveal reveal-delay-1">
+      <div class="portfolio-item reveal reveal-delay-1" data-category="hospitality">
         <span class="portfolio-tag">Hospitality · Goa</span>
         <img class="portfolio-img" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=80"
           alt="Luxury resort window">
@@ -1912,7 +1913,7 @@
           <p>Marine-grade aluminium · Full openings</p>
         </div>
       </div>
-      <div class="portfolio-item reveal reveal-delay-2">
+      <div class="portfolio-item reveal reveal-delay-2" data-category="residential">
         <span class="portfolio-tag">Residential · Bangalore</span>
         <img class="portfolio-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80"
           alt="Residential window installation">
@@ -1921,12 +1922,12 @@
           <p>Casement & tilt-turn · Double glazed</p>
         </div>
       </div>
-      <div class="portfolio-item reveal reveal-delay-3">
-        <span class="portfolio-tag">School · Surat</span>
+      <div class="portfolio-item reveal reveal-delay-3" data-category="residential">
+        <span class="portfolio-tag">Residential · Surat</span>
         <img class="portfolio-img" src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?w=600&q=80"
-          alt="Modern school building">
+          alt="Modern residential building">
         <div class="portfolio-overlay">
-          <h3>Horizon Academy</h3>
+          <h3>Horizon Residences</h3>
           <p>High-performance uPVC · Acoustic rated</p>
         </div>
       </div>
@@ -2347,8 +2348,30 @@
     // ─── FILTER PILLS ───
     document.querySelectorAll('.filter-pill').forEach(pill => {
       pill.addEventListener('click', function () {
+        const filter = this.getAttribute('data-filter');
+        
+        // Update active state
         document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
         this.classList.add('active');
+
+        // Filter items
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+          const category = item.getAttribute('data-category');
+          
+          if (filter === 'all' || filter === category) {
+            item.style.display = 'block';
+            setTimeout(() => {
+              item.style.opacity = '1';
+              item.style.transform = 'scale(1)';
+            }, 10);
+          } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              item.style.display = 'none';
+            }, 400); // Match transition duration
+          }
+        });
       });
     });
 
