@@ -6,6 +6,21 @@ Format: [Date] - [Version] - [Type]
 
 ---
 
+## [0.3.0] - 2026-04-30
+
+### Added
+- Integrated **Instagram and LinkedIn** social media links in the footer for enhanced brand connectivity.
+- Custom **SVG icons** for social platforms with smooth, cinematic hover animations.
+- Gold accent styling (`var(--gold)`) on social icon hover to maintain brand consistency.
+
+### Technical Details
+- Added `.footer-social` and `.social-icon` CSS blocks to the inlined style section.
+- Embedded optimized SVG paths directly in `index.html` for zero-latency icon rendering.
+- Implemented `target="_blank"` and `rel="noopener noreferrer"` for secure external linking.
+
+---
+
+
 ## [0.2.0] - 2026-04-26
 
 ### Added

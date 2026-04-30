@@ -6,9 +6,9 @@
 - **Architecture**: Single-page application (SPA) architecture within a single `index.html` file, utilizing inline styling and scripting for performance and simplicity in this specific context.
 
 ## Current State
-- **Version**: 0.2.0
-- **Status**: Production Ready / Post-Merge
-- **Last Updated**: 2026-04-26
+- **Version**: 0.3.0
+- **Status**: In Development
+- **Last Updated**: 2026-04-30
 
 ## File Structure
 ```text
@@ -21,9 +21,9 @@
 ```
 
 ## Key Components
-### Navigation
-- **Location**: `index.html` (header)
-- **Features**: Sticky behavior with blur effect, mobile-responsive hamburger menu.
+### Footer
+- **Location**: `index.html` (footer)
+- **Features**: Brand overview, navigation links, and social media integration (Instagram, LinkedIn).
 
 ### Animations & UI
 - **Custom Cursor**: Dual-element cursor (dot + follower) with hover expansion.
